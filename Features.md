@@ -41,7 +41,7 @@ New investments are added through one modal, which preselects the type and the w
 
 ## Holding taxonomy
 
-There is one admin-managed list of **types** (for example Ação, FII, ETF, Cripto, Renda fixa), each declaring which kinds of holding it applies to, and a list of **segments** (for example Energia, Bancos, Logística). Every stock and fund holding has a type; crypto holdings have the seeded "Cripto" type at least. A segment is optional on every holding. Types and segments drive the allocation donuts, the filter rail and the PDF report. They are managed in **Configurações → Tipos**.
+There is one admin-managed list of **types**, each declaring which kinds of holding it applies to, and a list of **segments** (for example Energia, Bancos, Logística). A fresh install comes with the types Ações, FII and ETF for stocks, Multimercado, Renda Fixa and Renda Variável for funds, and Cripto for crypto, and with no segments. Every stock and fund holding needs a type; on crypto holdings the type is optional, and a segment is optional on every holding. Types and segments drive the allocation donuts, the filter rail and the PDF report. They are managed in **Configurações → Tipos**.
 
 ## Strategies (Estratégias)
 
