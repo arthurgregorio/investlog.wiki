@@ -36,6 +36,16 @@ The server also reads `DB_HOST` and `DB_PORT` (default `5432`); Compose sets `DB
 | `TOTP_LOCKOUT_MAX_ATTEMPTS` | `5` | Consecutive invalid TOTP codes before that e-mail and address are locked out |
 | `TOTP_LOCKOUT_BASE_DURATION` | `60s` | First lockout length; doubles on each repeated lockout |
 
+### Password recovery
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `RECOVERY_LIMIT_MAX_ATTEMPTS` | `10` | Recovery requests from one address before that address is locked out |
+| `RECOVERY_LIMIT_BASE_DURATION` | `15m` | First lockout length; doubles on each repeated lockout |
+| `RECOVERY_LIMIT_FAILURE_WINDOW` | `1h` | How long an address's requests count toward its limit |
+
+"Esqueci a senha" is only offered when sending is configured and enabled in Configurações → E-mail, with the instance's public address filled in, and never in demo mode. See [E-mail](E-mail).
+
 ### Google login
 
 | Variable | Default | Purpose |
