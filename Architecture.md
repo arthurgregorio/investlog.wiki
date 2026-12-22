@@ -23,7 +23,7 @@ The browser only ever talks to nginx (port `8081` by default, `WEB_PORT`). nginx
 
 The proxy target is `http://${BACKEND_HOST}:${BACKEND_PORT}`, rendered from `client/nginx.conf.template` at container start by the standard `nginx:alpine` template and `envsubst` mechanism. Both default to `server`/`8080`, the server's service name on the Compose network. Elsewhere, see [Deploying without Compose](Deploying-without-Compose).
 
-nginx also sets the security headers on every response (`X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security` and a `Content-Security-Policy` restricted to `'self'` plus Google Fonts), gzips static assets, and passes `X-Forwarded-For` and `X-Forwarded-Proto` on to the server.
+nginx also sets the security headers on every response (`X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security` and a `Content-Security-Policy` restricted to `'self'` plus Google Fonts) and `X-Robots-Tag: noindex, nofollow`, gzips static assets, and passes `X-Forwarded-For` and `X-Forwarded-Proto` on to the server.
 
 ## API shape
 
@@ -31,7 +31,7 @@ Every endpoint lives under `/private/v1/...`: the server prefixes all its REST c
 
 ## Data
 
-The database has two schemas: `system` (users, trusted devices, mail settings, notification preferences and deliveries, configurations) and `finances` (wallets, the three holding kinds with their lots and contributions, results, moves, reinvestments, cash, strategies, types, segments, currency rates and snapshots). Liquibase owns the schema and applies every migration on startup, so there is no manual migration step. Much of the arithmetic — net positions, gains, wallet totals, the cash replay, the capital timeline — lives in SQL views and functions, so every screen reads the same numbers.
+The database has two schemas: `system` (users, trusted devices, mail settings, notification preferences and deliveries, configurations) and `finances` (wallets, the three holding kinds with their lots and contributions, stock income, results, moves, reinvestments, cash, strategies, types, segments, currency rates and snapshots). Liquibase owns the schema and applies every migration on startup, so there is no manual migration step. Much of the arithmetic — net positions, gains, wallet totals, the cash replay, the capital timeline — lives in SQL views and functions, so every screen reads the same numbers.
 
 ## Profiles
 

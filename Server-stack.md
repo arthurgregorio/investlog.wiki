@@ -27,9 +27,10 @@ The API in `server/`. This page is an overview; `server/CLAUDE.md` is the author
 
 | Package | Owns |
 |---|---|
-| `auth`, `profile`, `usersadmin`, `shared/security` | Login, registration, TOTP, trusted devices, Google OAuth, the current user, admin user management |
+| `auth`, `profile`, `usersadmin`, `shared/security` | Login, registration, password recovery, TOTP, trusted devices, Google OAuth, the current user, admin user management |
 | `wallets`, `walletdetail`, `walletledger`, `walletmoves` | Wallet CRUD, the wallet dashboard payload, the ledger, moving holdings between wallets |
-| `stockholdings`, `cryptoholdings`, `fundholdings`, `holdingsoverview` | The three holding kinds and the cross-kind holdings view |
+| `stockholdings`, `cryptoholdings`, `fundholdings`, `holdingsoverview`, `holdingledger` | The three holding kinds, the cross-kind holdings view and each holding's history |
+| `stockincome` | Dividends, JCP and distributions on stock holdings |
 | `results`, `reinvestments`, `cash` | Withdrawals and average-cost exit math, reinvestments, wallet cash and transfers |
 | `strategies` | Strategies, classes, targets, allocation and the contribution planner |
 | `overview`, `walletsnapshots` | Portfolio summary and series, nightly snapshots |

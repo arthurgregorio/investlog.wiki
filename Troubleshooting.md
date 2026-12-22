@@ -20,6 +20,8 @@
 
 **Nobody gets notification e-mails.** Check that an admin turned on **Enviar e-mails** in Configurações → E-mail, that **Enviar teste** works, and that the users are approved. Reports are built from the nightly wallet snapshots, so a fresh install sends nothing until the snapshot for a report's end date exists, and wallet snapshots must be on in Configurações → Preços e Moedas. See [Notifications](Notifications).
 
+**"Esqueci a senha" says that sending is not active, or the link never arrives.** Recovery needs **Enviar e-mails** on and complete in Configurações → E-mail, including the public URL. The page never says whether an account exists, so also check the spelling and the spam folder. Google accounts and `admin@admin.com` never receive a link. See [Security model](Security-model#password-recovery).
+
 **Stock and FII prices never update.** Set `BRAPI_TOKEN` (see [Market data keys](Market-data-keys)), check that the stock sync is on in Configurações → Preços e Moedas, and remember it only runs from 10:00 to 18:00, Monday to Friday, São Paulo time. Failing tickers are logged as warnings in the server log.
 
 **Wallet charts and deltas are empty.** History starts with the first nightly snapshot (23:45 São Paulo time), so a new install or a new wallet shows nothing until snapshots accumulate. Check that wallet snapshots are on in Configurações → Preços e Moedas.

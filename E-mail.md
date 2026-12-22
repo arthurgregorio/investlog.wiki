@@ -2,8 +2,8 @@
 
 InvestLog sends e-mail through one SMTP server that an admin configures in the app. It is used for:
 
-- **Account e-mails:** every approved admin is told when a new account (local registration or first Google sign-in) is waiting for approval, and the user is told when their account is approved.
-- **[Notifications](Notifications):** each user's periodic and month-end reports and the frozen-holding alert.
+- **Account e-mails:** every approved admin is told when a new account (local registration or first Google sign-in) is waiting for approval, and the user is told when their account is approved. Users also get the [password recovery](Security-model#password-recovery) link they ask for, and a notice once the password has been changed that way.
+- **[Notifications](Notifications):** each user's periodic and month-end reports, the frozen-holding alert and the fund maturity reminder.
 
 All messages are in Brazilian Portuguese and share one layout linking back to the app's public URL.
 
@@ -24,7 +24,7 @@ The SMTP password is stored encrypted with a key that only exists if you set `MA
    MAIL_ENCRYPTION_KEY=<your generated key>
    ```
 3. Log in as an admin, open **Configurações → E-mail**, fill in the SMTP server and the **public URL** of your InvestLog (used for the links in every e-mail), and click **Salvar**.
-4. Use **Enviar teste** to send a test message to an address you can read, then turn on **Enviar e-mails**. The switch stays disabled until the settings are complete.
+4. Use **Enviar teste** to send a test message to an address you can read, then turn on **Enviar e-mails**. The switch stays disabled until the settings are complete. Turning it on also makes **Esqueci a senha** work on the login screen.
 
 The common case is port `587` with `STARTTLS`. Gmail (`smtp.gmail.com`) needs an [app password](https://support.google.com/accounts/answer/185833) instead of your account password, which in turn requires 2-Step Verification on the Google account.
 
@@ -40,5 +40,5 @@ The SMTP password is encrypted with AES-256-GCM and the API never returns it; th
 ## Delivery behaviour
 
 - Sending never breaks the action that triggered it: if SMTP is off, incomplete or failing, the server logs a warning and carries on. Only **Enviar teste** shows the SMTP error, so you can fix it.
-- Account e-mails are sent after the registration or approval is committed, so a failed action sends nothing.
+- Account e-mails are sent after the registration, approval or password change is committed, so a failed action sends nothing.
 - In [demo mode](Spring-profiles#demo-mode) nothing is sent and the settings cannot be changed.

@@ -1,6 +1,6 @@
 # Background jobs & market data
 
-The server runs six scheduled jobs. All of them except the crypto sync run on **America/Sao_Paulo** time, so the schedule is the same wherever the container runs. Scheduling is off in tests.
+The server runs seven scheduled jobs. All of them except the crypto sync run on **America/Sao_Paulo** time, so the schedule is the same wherever the container runs. Scheduling is off in tests.
 
 | Job | Schedule | What it does | Toggle |
 |---|---|---|---|
@@ -10,6 +10,7 @@ The server runs six scheduled jobs. All of them except the crypto sync run on **
 | Wallet snapshots | 23:45 daily | Records each wallet's and each active holding's value for the day; these rows feed every chart, the wallet deltas, "Neste mês" and the e-mail reports | `wallet_snapshot_enabled` |
 | Performance reports | 07:00 daily | Sends the daily, weekly, 15-day and month-end reports that are due that day | per user, see [Notifications](Notifications) |
 | Frozen-holding alert | Every 2 hours | Emails a user, at most once a day between 08:00 and 22:00, when a frozen holding newly rises above their minimum gain | per user, see [Notifications](Notifications) |
+| Fund maturity reminder | 08:00 daily | Emails a user when a fund matures that day or in the number of days they chose | per user, see [Notifications](Notifications#fund-maturity-reminder) |
 
 The four toggles are runtime settings stored in the database, switched by admins in **Configurações → Preços e Moedas** (or via `PATCH /private/v1/configurations/{key}`), so no restart is needed. Admins can also trigger the stock and crypto syncs on demand from the same page.
 

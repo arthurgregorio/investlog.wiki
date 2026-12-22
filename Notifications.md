@@ -12,6 +12,8 @@ Open it from the avatar menu → **Notificações** (`/notifications`). Each cha
 | **Relatório de fim de mês** | on / off | on |
 | **Alerta de congelados no positivo** | on / off | on |
 | **Ganho mínimo** for that alert | 0 to 100%, two decimals | 1,00% |
+| **Vencimento de fundos** | on / off | on |
+| **Antecedência (dias)** for that reminder | 1 to 365 | 30 |
 
 ## Performance reports
 
@@ -28,7 +30,7 @@ Each report lists, per wallet and in total:
 
 - **current value**, cash included, matching the Overview;
 - **current result**, the unrealised gain of open positions;
-- **result in the period**: profit realised by exits in the period plus the change in current result, so neither new contributions nor a profitable sale read as performance;
+- **result in the period**: profit realised in the period, from exits and [payments](Features#dividends-and-other-payments-proventos), plus the change in current result, so neither new contributions nor a profitable sale read as performance;
 - the period's **gain %**.
 
 A wallet created during the period is compared from its first snapshot and flagged as new. The month-end report also carries the Overview's **Neste mês** block for the closed month: contributions, realised profit, change in result, and the month's biggest gainer and loser.
@@ -42,6 +44,13 @@ A [frozen holding](Features#investments-investimentos) is usually one you are wa
 - An e-mail goes out when at least one frozen holding has **newly** turned green since its last alert. It lists every frozen holding currently green, with the new ones marked.
 - At most **one alert e-mail per day**, only between **08:00 and 22:00**. A holding that turns green overnight is reported at the first check from 08:00; one that turns green after the day's e-mail waits for the next day.
 - A holding that drops back to or below the minimum and later passes it again counts as new again. A changed minimum applies from the next check.
+
+## Fund maturity reminder
+
+Funds can have a [maturity date](Features#investments-investimentos). Every day at **08:00 São Paulo time** the server looks for active funds that mature today or in exactly the number of days set in **Antecedência (dias)**, and sends one e-mail listing them with their wallet, current value and date. So each fund is announced twice: once ahead of time and once on the day.
+
+- A fund past its maturity gets no further reminder, and neither does a fully redeemed one.
+- Only exact days count. A fund added when it is already closer than your number of days is announced only on the day it matures, and a day on which nothing could be sent (e-mail off, server down at 08:00) is not made up for later.
 
 ## Never twice
 
